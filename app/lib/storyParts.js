@@ -2,17 +2,17 @@
 // {helper} a friendly helper, {place} the setting name. Everything is gentle and sleep-friendly.
 
 export const HEROES = {
-  bunny:  { icon: '🐰', label: 'a little bunny',  noun: 'bunny',  trait: '{name} was a little bunny with the softest ears and a very big heart.' },
-  dragon: { icon: '🐲', label: 'a tiny dragon',   noun: 'dragon', trait: '{name} was a tiny dragon who only breathed warm, glowing sparkles, never fire.' },
-  robot:  { icon: '🤖', label: 'a kind robot',    noun: 'robot',  trait: '{name} was a kind little robot who hummed a gentle tune whenever they were happy.' },
-  unicorn:{ icon: '🦄', label: 'a gentle unicorn', noun: 'unicorn', trait: '{name} was a gentle little unicorn with a shimmering mane and a horn that glowed softly, like a tiny moon.' },
-  kitten: { icon: '🐱', label: 'a curious kitten', noun: 'kitten', trait: '{name} was a curious little kitten with velvet paws and a tail that curled like a question mark.' },
-  cub:    { icon: '🐻', label: 'a cuddly bear cub', noun: 'bear cub', trait: '{name} was a cuddly little bear cub with a round tummy, soft brown fur and the warmest hugs in the world.' },
-  pup:    { icon: '🐶', label: 'a playful pup', noun: 'pup', trait: '{name} was a playful little pup with a swishy tail, floppy ears and a big imagination, always ready to turn anything into a game.' },
-  bigdog: { icon: '🐕', label: 'a friendly big dog', noun: 'dog', trait: '{name} was a big, gentle, friendly dog who loved helping little ones, and handed out a shiny sticker for every kind thing they did.' },
-  pig:    { icon: '🐷', label: 'a cheerful little pig', noun: 'pig', trait: '{name} was a cheerful little pig with a curly tail, who loved splashing in puddles and giggling with friends.' },
-  fox:    { icon: '🦊', label: 'a clever fox',    noun: 'fox',    trait: '{name} was a clever little fox with a fluffy tail and bright, curious eyes.' },
-  star:   { icon: '⭐', label: 'a young star',    noun: 'star',   trait: '{name} was a young star who shone a soft, silver light wherever they went.' },
+  bunny:  { icon: '🐰', label: 'a little bunny', defName: 'Clover',  noun: 'bunny',  trait: '{name} was a little bunny with the softest ears and a very big heart.' },
+  dragon: { icon: '🐲', label: 'a tiny dragon', defName: 'Ember',   noun: 'dragon', trait: '{name} was a tiny dragon who only breathed warm, glowing sparkles, never fire.' },
+  robot:  { icon: '🤖', label: 'a kind robot', defName: 'Bolt',    noun: 'robot',  trait: '{name} was a kind little robot who hummed a gentle tune whenever they were happy.' },
+  unicorn:{ icon: '🦄', label: 'a gentle unicorn', defName: 'Stardust', noun: 'unicorn', trait: '{name} was a gentle little unicorn with a shimmering mane and a horn that glowed softly, like a tiny moon.' },
+  kitten: { icon: '🐱', label: 'a curious kitten', defName: 'Mittens', noun: 'kitten', trait: '{name} was a curious little kitten with velvet paws and a tail that curled like a question mark.' },
+  cub:    { icon: '🐻', label: 'a cuddly bear cub', defName: 'Honey', noun: 'bear cub', trait: '{name} was a cuddly little bear cub with a round tummy, soft brown fur and the warmest hugs in the world.' },
+  pup:    { icon: '🐶', label: 'a playful pup', defName: 'Zippy', noun: 'pup', trait: '{name} was a playful little pup with a swishy tail, floppy ears and a big imagination, always ready to turn anything into a game.' },
+  bigdog: { icon: '🐕', label: 'a friendly big dog', defName: 'Barnaby', noun: 'dog', trait: '{name} was a big, gentle, friendly dog who loved helping little ones, and handed out a shiny sticker for every kind thing they did.' },
+  pig:    { icon: '🐷', label: 'a cheerful little pig', defName: 'Rosie', noun: 'pig', trait: '{name} was a cheerful little pig with a curly tail, who loved splashing in puddles and giggling with friends.' },
+  fox:    { icon: '🦊', label: 'a clever fox', defName: 'Rusty',    noun: 'fox',    trait: '{name} was a clever little fox with a fluffy tail and bright, curious eyes.' },
+  star:   { icon: '⭐', label: 'a young star', defName: 'Twinkle',    noun: 'star',   trait: '{name} was a young star who shone a soft, silver light wherever they went.' },
 };
 
 export const PLACES = {

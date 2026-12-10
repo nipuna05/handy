@@ -41,7 +41,7 @@ export default function StoryBuilder() {
   const saveFavs = f => { setFavs(f); localStorage.setItem(KEY, JSON.stringify(f)); };
   const set = k => v => setOpt(o => ({ ...o, [k]: v }));
 
-  const make = o => { stop(); const n = o.name.trim() || 'Little Star'; setStory({ opt: o, title: `${n} the ${HEROES[o.hero].noun}`, paras: build({ ...o, name: n }) }); };
+  const make = o => { stop(); const n = o.name.trim() || HEROES[o.hero].defName; setStory({ opt: o, title: `${n} the ${HEROES[o.hero].noun}`, paras: build({ ...o, name: n }) }); };
   const stop = () => { stopped.current = true; window.speechSynthesis?.cancel(); setSpeaking(false); };
 
   function read() {
@@ -87,7 +87,7 @@ export default function StoryBuilder() {
 
       <div className="step">
         <h3>Who is the hero called?</h3>
-        <input value={opt.name} onChange={e => set('name')(e.target.value)} placeholder="Your child's name (or leave blank)" style={{ width: '100%' }} maxLength={20} />
+        <input value={opt.name} onChange={e => set('name')(e.target.value)} placeholder={`Your child's name (blank = ${HEROES[opt.hero].defName})`} style={{ width: '100%' }} maxLength={20} />
         <h3>Who is the hero?</h3><Choice items={HEROES} value={opt.hero} onChange={set('hero')} />
         <h3>Where does the story happen?</h3><Choice items={PLACES} value={opt.place} onChange={set('place')} />
         <h3>What is it about?</h3><Choice items={THEMES} value={opt.theme} onChange={set('theme')} />
