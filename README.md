@@ -9,4 +9,4 @@ npm install
 npm run dev     # http://localhost:3001
 ```
 
-Status: Fix-my-PC guide, Home Wi-Fi doctor and Focus garden are built. The others are placeholders.
+Status: Fix-my-PC guide, Home Wi-Fi doctor, Focus garden and Safe-internet explorer are built. The others are placeholders.

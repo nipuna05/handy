@@ -38,3 +38,14 @@ button:disabled{opacity:.5;cursor:default}
 .big{font-size:4.5rem;line-height:1.1}
 .clock{font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums}
 .garden{display:flex;flex-wrap:wrap;gap:6px;font-size:1.8rem;margin:8px 0 14px}
+.mock{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:12px 0}
+.mock-bar{display:flex;gap:8px;align-items:center;background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line);font-size:.9rem}
+.mock-url{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-body{padding:16px}
+.mock-body h2{margin-top:0}
+.bubble{background:var(--bg);border-radius:14px;padding:12px;margin:0}
+.choice{display:block;width:100%;text-align:left;font-size:1.05rem;padding:14px;margin-top:8px;border-radius:12px;background:var(--card)}
+.choice.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.choice.wrong{border-color:#dc2626;background:color-mix(in srgb,#dc2626 15%,var(--card))}
+.choice.dim{opacity:.5}
+.big-btn{font-size:1.1rem;padding:12px 22px;margin-top:8px}
