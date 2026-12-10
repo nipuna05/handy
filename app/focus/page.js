@@ -108,6 +108,7 @@ export default function FocusGarden() {
       <h1>🌱 Focus garden</h1>
       <p className="sub">Pick one thing, set a timer and stay focused. Finish and a plant grows. In strict mode, leaving this tab for too long withers it. The screen stays awake during a session where your browser allows it.</p>
 
+      <div className="cols"><div>
       {active ? (
         <div className="step center">
           <div className="big">{stage}</div>
@@ -133,6 +134,7 @@ export default function FocusGarden() {
         </div>
       )}
 
+      </div><div>
       <div className="stats">
         <div><b>{todayMins}</b><span>focused min today</span></div>
         <div><b>{streak(history)}🔥</b><span>day streak</span></div>
@@ -149,6 +151,7 @@ export default function FocusGarden() {
         )}
         {history.length > 0 && <button onClick={() => confirm('Clear your whole garden?') && setState(s => ({ ...s, history: [], active: null }))}>Clear garden</button>}
       </div>
+      </div></div>
       <p className="sub">Tip: keep this tab open. Your session survives a page refresh. Data stays in this browser.</p>
     </>
   );

@@ -37,6 +37,18 @@ export default function SafeExplorer() {
     } else { setI(i + 1); setPicked(null); }
   };
 
+  // desktop keyboard: 1 / 2 / 3 to answer, Enter to continue
+  useEffect(() => {
+    if (phase !== 'play') return;
+    const onKey = e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!picked && /^[1-9]$/.test(e.key) && options[+e.key - 1]) choose(options[+e.key - 1]);
+      else if (picked && e.key === 'Enter') { e.preventDefault(); next(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   if (phase === 'intro') return (
     <>
       <Link href="/">← All tools</Link>
@@ -98,9 +110,10 @@ export default function SafeExplorer() {
       </div>
 
       <h2>What do you do?</h2>
-      {options.map(o => (
-        <button key={o.t} className={`choice ${picked ? (o.ok ? 'right' : picked === o ? 'wrong' : 'dim') : ''}`} onClick={() => choose(o)}>{o.t}</button>
+      {options.map((o, n) => (
+        <button key={o.t} className={`choice ${picked ? (o.ok ? 'right' : picked === o ? 'wrong' : 'dim') : ''}`} onClick={() => choose(o)}><span className="key">{n + 1}</span> {o.t}</button>
       ))}
+      {!picked && <p className="sub kbd">Tip: on a keyboard, press {options.map((_, n) => n + 1).join(', ')} to answer.</p>}
 
       {picked && (
         <div className="step">

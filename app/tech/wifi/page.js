@@ -54,6 +54,7 @@ export default function WifiDoctor() {
       <h1>📶 Home Wi-Fi doctor</h1>
       <p className="sub">Stand where you use the internet and run the test. Repeat in other rooms to find the weak spots.</p>
 
+      <div className="cols"><div>
       <div className="step">
         <label className="check">
           <input type="checkbox" checked={quick} onChange={e => setQuick(e.target.checked)} />
@@ -91,6 +92,7 @@ export default function WifiDoctor() {
         </div>
       )}
 
+      </div>
       {log.length > 0 && (
         <div className="step">
           <h2>Room log</h2>
@@ -108,6 +110,7 @@ export default function WifiDoctor() {
           <button onClick={() => confirm('Clear all saved rooms?') && persist([])}>Clear log</button>
         </div>
       )}
+      </div>
       <p className="sub">Privacy: the test downloads sample data from Cloudflare's public speed server. Your results stay in this browser.</p>
     </>
   );

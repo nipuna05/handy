@@ -5,6 +5,9 @@ export const HEROES = {
   bunny:  { icon: '🐰', label: 'a little bunny',  noun: 'bunny',  trait: '{name} was a little bunny with the softest ears and a very big heart.' },
   dragon: { icon: '🐲', label: 'a tiny dragon',   noun: 'dragon', trait: '{name} was a tiny dragon who only breathed warm, glowing sparkles, never fire.' },
   robot:  { icon: '🤖', label: 'a kind robot',    noun: 'robot',  trait: '{name} was a kind little robot who hummed a gentle tune whenever they were happy.' },
+  unicorn:{ icon: '🦄', label: 'a gentle unicorn', noun: 'unicorn', trait: '{name} was a gentle little unicorn with a shimmering mane and a horn that glowed softly, like a tiny moon.' },
+  kitten: { icon: '🐱', label: 'a curious kitten', noun: 'kitten', trait: '{name} was a curious little kitten with velvet paws and a tail that curled like a question mark.' },
+  cub:    { icon: '🐻', label: 'a cuddly bear cub', noun: 'bear cub', trait: '{name} was a cuddly little bear cub with a round tummy, soft brown fur and the warmest hugs in the world.' },
   fox:    { icon: '🦊', label: 'a clever fox',    noun: 'fox',    trait: '{name} was a clever little fox with a fluffy tail and bright, curious eyes.' },
   star:   { icon: '⭐', label: 'a young star',    noun: 'star',   trait: '{name} was a young star who shone a soft, silver light wherever they went.' },
 };
