@@ -10,3 +10,9 @@ npm run dev     # http://localhost:3001
 ```
 
 Status: All five tools are built.
+
+## Live site (GitHub Pages)
+
+https://nipuna05.github.io/handy/
+
+The workflow in `.github/workflows/pages.yml` builds the static export (`next build` with `output: 'export'`) and publishes it on every push to `main`. One-time setup: repo Settings > Pages > Source: **GitHub Actions**.
