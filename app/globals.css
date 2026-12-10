@@ -49,3 +49,7 @@ button:disabled{opacity:.5;cursor:default}
 .choice.wrong{border-color:#dc2626;background:color-mix(in srgb,#dc2626 15%,var(--card))}
 .choice.dim{opacity:.5}
 .big-btn{font-size:1.1rem;padding:12px 22px;margin-top:8px}
+.night{background:#141a3a;color:#e9ecff;border-radius:16px;padding:18px;margin-top:8px}
+.night button{background:#232b5a;border-color:#3a4486;color:#e9ecff}
+.night button.primary{background:var(--brand);border-color:var(--brand)}
+.story p{font-size:1.15rem;line-height:1.8;margin:0}

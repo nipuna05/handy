@@ -3,7 +3,7 @@ import Link from 'next/link';
 const TOOLS = [
   { ico: '🛠️', name: 'Fix-my-PC guide', d: 'Pick a symptom, follow safe steps, send IT a summary.', href: '/tech/pc' },
   { ico: '📶', name: 'Home Wi-Fi doctor', d: 'Find out why the Wi-Fi is slow and what to try.', href: '/tech/wifi' },
-  { ico: '🌙', name: 'Bedtime story builder', d: 'Pick a hero, a place and a mood. Get a short story.' },
+  { ico: '🌙', name: 'Bedtime story builder', d: 'Pick a hero, a place and a mood. Get a short story.', href: '/story' },
   { ico: '🧭', name: 'Safe-internet explorer', d: 'Kids practise spotting what is safe to click.', href: '/safe' },
   { ico: '🌱', name: 'Focus garden', d: 'Stay on task and watch your garden grow.', href: '/focus' },
 ];
