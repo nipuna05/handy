@@ -33,7 +33,7 @@ export default function FixMyPC() {
     <>
       <Link href="/">← All tools</Link>
       <h1>🛠️ Fix-my-PC guide</h1>
-      <p className="sub">What is going wrong? Pick the closest match.</p>
+      <p className="sub">What is going wrong? Pick the closest match. These steps are for <b>Windows 10 and 11</b>. Stop and ask a professional if you are unsure, or if the PC has important data you cannot lose.</p>
       <div className="grid">
         {GUIDES.map(g => (
           <button key={g.id} className="card" style={{ textAlign: 'left' }} onClick={() => setGuide(g)}>

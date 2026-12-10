@@ -19,7 +19,7 @@ function streak(history) {
 }
 
 export default function FocusGarden() {
-  const [state, setState] = useState({ history: [], active: null });
+  const [state, setState] = useState({ history: [], active: null, forgiving: false });
   const [loaded, setLoaded] = useState(false);
   const [task, setTask] = useState('');
   const [mins, setMins] = useState(25);
@@ -27,13 +27,23 @@ export default function FocusGarden() {
   const [msg, setMsg] = useState('');
   const hiddenAt = useRef(null);
 
-  useEffect(() => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) setState(s); } catch {} setLoaded(true); }, []);
+  useEffect(() => {
+    // Phone-friendly mode defaults on for touch devices, where locking the screen hides the tab.
+    const touch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s) setState({ forgiving: touch, ...s });
+      else setState(x => ({ ...x, forgiving: touch }));
+    } catch {}
+    setLoaded(true);
+  }, []);
   useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify(state)); }, [state, loaded]);
 
-  const { history, active } = state;
+  const { history, active, forgiving } = state;
 
   const finish = (ok, reason) => {
     setState(s => s.active ? {
+      ...s,
       history: [...s.history, { id: crypto.randomUUID(), task: s.active.task, mins: s.active.mins, at: Date.now(), ok }],
       active: null,
     } : s);
@@ -58,11 +68,21 @@ export default function FocusGarden() {
       else if (hiddenAt.current) {
         const away = Date.now() - hiddenAt.current; hiddenAt.current = null;
         if (Date.now() >= active.endAt) finish(true);
-        else if (away > AWAY_LIMIT) finish(false, `You were away for ${Math.round(away / 1000)}s. The plant withered 🥀`);
+        else if (!forgiving && away > AWAY_LIMIT) finish(false, `You were away for ${Math.round(away / 1000)}s. The plant withered 🥀`);
       }
     };
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
+  }, [active, forgiving]);
+
+  // keep the screen awake during a session (supported browsers only)
+  useEffect(() => {
+    if (!active || !('wakeLock' in navigator)) return;
+    let lock;
+    const get = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch {} };
+    const onVis = () => { if (!document.hidden) get(); };
+    get(); document.addEventListener('visibilitychange', onVis);
+    return () => { document.removeEventListener('visibilitychange', onVis); lock?.release?.(); };
   }, [active]);
 
   useEffect(() => {
@@ -86,7 +106,7 @@ export default function FocusGarden() {
     <>
       <Link href="/">← All tools</Link>
       <h1>🌱 Focus garden</h1>
-      <p className="sub">Pick one thing, set a timer and stay on this tab. Finish and a plant grows. Leave for too long and it withers.</p>
+      <p className="sub">Pick one thing, set a timer and stay focused. Finish and a plant grows. In strict mode, leaving this tab for too long withers it. The screen stays awake during a session where your browser allows it.</p>
 
       {active ? (
         <div className="step center">
@@ -105,6 +125,10 @@ export default function FocusGarden() {
           <div className="row">
             {DURATIONS.map(d => <button key={d} className={d === mins ? 'primary' : ''} onClick={() => setMins(d)}>{d} min {plantFor(d)}</button>)}
           </div>
+          <label className="check">
+            <input type="checkbox" checked={!!forgiving} onChange={e => setState(s => ({ ...s, forgiving: e.target.checked }))} />
+            Phone-friendly: don't wither the plant if I leave this tab or lock the screen
+          </label>
           <div className="row"><button className="good" onClick={start}>Plant and start</button></div>
         </div>
       )}
@@ -123,7 +147,7 @@ export default function FocusGarden() {
             {garden.map(h => <span key={h.id} title={`${h.task} · ${h.mins} min · ${new Date(h.at).toLocaleString()}`}>{h.ok ? plantFor(h.mins) : '🥀'}</span>)}
           </div>
         )}
-        {history.length > 0 && <button onClick={() => confirm('Clear your whole garden?') && setState({ history: [], active: null })}>Clear garden</button>}
+        {history.length > 0 && <button onClick={() => confirm('Clear your whole garden?') && setState(s => ({ ...s, history: [], active: null }))}>Clear garden</button>}
       </div>
       <p className="sub">Tip: keep this tab open. Your session survives a page refresh. Data stays in this browser.</p>
     </>

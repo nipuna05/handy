@@ -22,8 +22,8 @@ export async function testLatency(n = 6, onTick) {
 }
 
 // Download: stream up to 12 MB or 8 seconds, whichever comes first.
-export async function testDownload(onProgress) {
-  const bytes = 12_000_000, cap = 8000;
+export async function testDownload(onProgress, bytes = 12_000_000) {
+  const cap = 8000;
   const ctl = new AbortController(); const start = performance.now();
   const stop = setTimeout(() => ctl.abort(), cap);
   let got = 0;

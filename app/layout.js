@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
       <body>
         <nav><Link href="/">🧰 Handy</Link></nav>
         <main>{children}</main>
-        <footer>Runs in your browser. Nothing is sent to a server.</footer>
+        <footer>Runs in your browser. No accounts, no tracking. · <Link href="/about">About, privacy and your data</Link></footer>
       </body>
     </html>
   );

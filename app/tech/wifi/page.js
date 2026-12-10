@@ -14,8 +14,14 @@ export default function WifiDoctor() {
   const [error, setError] = useState('');
   const [room, setRoom] = useState('');
   const [log, setLog] = useState([]);
+  const [quick, setQuick] = useState(false);
+  const [cellular, setCellular] = useState(false);
 
-  useEffect(() => { try { setLog(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch {} }, []);
+  useEffect(() => {
+    try { setLog(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch {}
+    const c = navigator.connection; // Chrome/Android only
+    if (c && (c.type === 'cellular' || c.saveData)) { setCellular(true); setQuick(true); }
+  }, []);
   const persist = l => { setLog(l); localStorage.setItem(KEY, JSON.stringify(l)); };
 
   async function run() {
@@ -25,7 +31,7 @@ export default function WifiDoctor() {
     const lat = await testLatency(6);
     if (!lat.ok) { setBusy(''); return setError('Could not reach the test server. The internet may be down. Try the Fix-my-PC "No internet" guide.'); }
     setBusy('Measuring download speed (up to 8 seconds)…');
-    const dl = await testDownload(m => setLive(Math.round(m * 10) / 10));
+    const dl = await testDownload(m => setLive(Math.round(m * 10) / 10), quick ? 4_000_000 : 12_000_000);
     setBusy(''); setLive(null);
     if (!dl.ok) return setError('Speed test could not download data. Try again in a moment.');
     setRes({ ...lat, mbps: dl.mbps });
@@ -48,6 +54,16 @@ export default function WifiDoctor() {
       <h1>📶 Home Wi-Fi doctor</h1>
       <p className="sub">Stand where you use the internet and run the test. Repeat in other rooms to find the weak spots.</p>
 
+      <div className="step">
+        <label className="check">
+          <input type="checkbox" checked={quick} onChange={e => setQuick(e.target.checked)} />
+          Quick test (uses about 4 MB instead of up to 12 MB)
+        </label>
+        <p className="sub" style={{ margin: '6px 0 0' }}>
+          {cellular ? '📱 You look to be on mobile data, so Quick test is on. ' : ''}
+          Each test downloads sample data, so use Wi-Fi if you have a limited mobile plan. Turn off any VPN for an honest result.
+        </p>
+      </div>
       <div className="row">
         <button className="primary" disabled={!!busy} onClick={run}>{busy ? 'Testing…' : res ? 'Test again' : 'Start test'}</button>
       </div>
