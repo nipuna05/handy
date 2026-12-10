@@ -77,4 +77,59 @@ export const GUIDES = [
       { t: 'Listen and look', d: 'Note any lights, beeps or fan noise. This helps IT find the cause.' },
     ],
   },
+  {
+    id: 'peripheral', icon: '⌨️', title: 'Keyboard or mouse not working',
+    steps: [
+      { t: 'Check batteries, cable and receiver', d: 'Replace the batteries in wireless devices. Plug the USB cable or receiver in firmly, and make sure the device switch is on.' },
+      { t: 'Try another USB port', d: 'Use a different USB port, preferably one on the back of a desktop PC. Avoid unpowered hubs.' },
+      { t: 'Restart the PC', d: 'You can use the keyboard shortcut Win, then the arrow keys and Enter, or hold the power button if nothing responds.' },
+      { t: 'Laptop touchpad: check it is on', d: 'Look for a touchpad key on the F row (often with a small hand icon) and press it. Also open Settings > Bluetooth & devices > Touchpad and switch it on.' },
+      { t: 'Reinstall the device', d: 'Right-click Start > Device Manager. Find the device (look for a yellow warning icon), right-click it and choose Uninstall device, then restart. Windows will set it up again.' },
+      { t: 'Test it on another PC', d: 'If it fails there too, the keyboard or mouse itself is broken and needs replacing.' },
+    ],
+  },
+  {
+    id: 'bluetooth', icon: '🎧', title: 'Bluetooth will not connect',
+    steps: [
+      { t: 'Check Bluetooth and Airplane mode', d: 'Open Settings > Bluetooth & devices and make sure Bluetooth is on. Make sure Airplane mode is off.' },
+      { t: 'Charge it and enter pairing mode', d: 'Charge the device (headphones, speaker, mouse) and hold its Bluetooth button until the light flashes.' },
+      { t: 'Remove it and pair again', d: 'In Settings > Bluetooth & devices, select the device and choose Remove device. Then choose Add device > Bluetooth and pair it fresh.' },
+      { t: 'Restart the PC', d: 'This clears many stuck Bluetooth problems. Turn the device off and on too.' },
+      { t: 'Run the Bluetooth troubleshooter', d: 'Settings > System > Troubleshoot > Other troubleshooters > Bluetooth > Run.' },
+      { t: 'Update the Bluetooth driver', d: 'Right-click Start > Device Manager > Bluetooth > right-click your adapter > Update driver.' },
+    ],
+  },
+  {
+    id: 'storage', icon: '💾', title: 'Disk is full',
+    steps: [
+      { t: 'See what is using space', d: 'Open Settings > System > Storage. It shows which categories (apps, photos, temporary files) use the most.' },
+      { t: 'Delete temporary files', d: 'In Storage, open Temporary files, tick Temporary files, Recycle Bin and Downloads you no longer need, then choose Remove files.' },
+      { t: 'Empty the Recycle Bin', d: 'Deleted files still use space until the Recycle Bin is emptied.' },
+      { t: 'Uninstall apps you do not use', d: 'Settings > Apps > Installed apps. Sort by size and remove what you no longer need.' },
+      { t: 'Move photos and videos', d: 'Copy big photo and video folders to an external drive or cloud storage, check they opened properly, then delete them from the PC.' },
+      { t: 'Turn on Storage Sense', d: 'In Settings > System > Storage, switch on Storage Sense so Windows cleans up automatically.' },
+    ],
+  },
+  {
+    id: 'browser', icon: '🌍', title: 'Browser slow or full of pop-ups',
+    steps: [
+      { t: 'Close extra tabs and restart the browser', d: 'Too many tabs slow things down. Close them all and reopen the browser.' },
+      { t: 'Check your extensions', d: 'Open the browser Extensions page. Remove any extension you do not recognise or no longer use.' },
+      { t: 'Stop spammy notifications', d: 'In browser Settings > Privacy > Site settings > Notifications, remove any site you do not trust.' },
+      { t: 'Clear the cache', d: 'Press Ctrl + Shift + Delete, choose Cached images and files, and clear them.' },
+      { t: 'Update the browser', d: 'Open the browser menu > Help > About and let it update, then restart it.' },
+      { t: 'Run a virus scan', d: 'Open Windows Security > Virus & threat protection > Scan options > Full scan.' },
+    ],
+  },
+  {
+    id: 'camera', icon: '📷', title: 'Camera or microphone not working in calls',
+    steps: [
+      { t: 'Check the physical switches', d: 'Look for a camera shutter, a mute button or a microphone key on the laptop (often on the F row). Unmute headsets.' },
+      { t: 'Check app permissions', d: 'Settings > Privacy & security > Camera (and Microphone). Make sure access is on, including for desktop apps.' },
+      { t: 'Choose the right device inside the call app', d: 'Open the call app settings and select the correct camera and microphone from the list.' },
+      { t: 'Close other apps using the camera', d: 'Only one app can use the camera at a time. Close other call or recording apps.' },
+      { t: 'Unplug and replug, then restart', d: 'For a USB webcam or headset, plug it in again or use another USB port. Then restart the PC.' },
+      { t: 'Update the driver', d: 'Right-click Start > Device Manager > Cameras (or Audio inputs) > right-click your device > Update driver.' },
+    ],
+  },
 ];

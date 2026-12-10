@@ -46,6 +46,24 @@ export const PLACES = {
     helpers: ['a rainbow sprite', 'a friendly breeze', 'a sleepy sun'],
     sleep: 'The clouds drifted slowly across the sky. They were as soft as pillows, and they gently carried everyone off towards dreamland.',
   },
+  garden: {
+    icon: '🌻', label: 'the secret garden',
+    open: 'Once upon a time, in a hidden garden where the flowers closed their petals each evening and the bees hummed sleepy songs, there lived {name} the {hero}.',
+    helpers: ['a gentle ladybird', 'a wise old snail', 'a friendly butterfly'],
+    sleep: 'The garden settled down for the night. The flowers folded their petals like tiny blankets, the moon watered the leaves with silver light, and everything was calm and still.',
+  },
+  mountain: {
+    icon: '🏔️', label: 'the snowy mountain',
+    open: 'Once upon a time, high on a snowy mountain where the snowflakes fell like soft feathers and a little cabin glowed warm and golden, there lived {name} the {hero}.',
+    helpers: ['a friendly snow owl', 'a woolly yak', 'a cosy mountain goat'],
+    sleep: 'Outside, the snow fell softly, covering the mountain in a thick white blanket. Inside, the fire crackled low, and everything felt safe and warm.',
+  },
+  space: {
+    icon: '🚀', label: 'a little spaceship',
+    open: 'Once upon a time, in a cosy little spaceship drifting slowly among the stars, where the windows showed swirls of purple and gold, there lived {name} the {hero}.',
+    helpers: ['a glowing comet', 'a shy little satellite', 'a kind space whale'],
+    sleep: 'The spaceship drifted slowly through the quiet sky. The stars blinked like sleepy eyes, and the whole universe seemed to hum a gentle lullaby.',
+  },
 };
 
 export const THEMES = {
@@ -76,6 +94,20 @@ export const THEMES = {
     problem: 'But {name} could not quite fall asleep. So {helper} came to help, and showed {name} the secret of sleepy breathing.',
     solve: '"Breathe in slowly, like smelling a flower," said {helper}. "Now breathe out slowly, like blowing out a candle." {name} tried it. In, like a flower. Out, like a candle. In, and out. Each breath made {name} feel heavier and softer, like melting into a warm bed.',
     lesson: 'And {name} learned that slow, gentle breaths are the best way to say goodnight to the day.',
+  },
+  friendship: {
+    icon: '🤝', label: 'Friendship',
+    wish: '{name} was looking for a new friend to share adventures with.',
+    problem: 'One evening, {name} noticed {helper} sitting all alone, looking a little shy.',
+    solve: '{name} took a deep breath and said, "Hello! Would you like to play?" The new friend smiled shyly and said, "Yes, please." They took turns, laughed at the same silly things, and soon it felt as if they had been friends forever.',
+    lesson: 'And {name} learned that all it takes to make a friend is a kind hello.',
+  },
+  patience: {
+    icon: '⏳', label: 'Trying again',
+    wish: '{name} wanted to build a tower of tiny stones, but it kept tumbling down.',
+    problem: 'Just as {name} was about to give up, {helper} wandered by and watched quietly.',
+    solve: '"Try again, gently," said {helper}. "Every builder falls a few times." {name} took a breath, picked up one stone, and placed it very carefully. Then another. Slowly, slowly, the tower rose higher, and this time it stood.',
+    lesson: 'And {name} learned that good things take time, and that trying again is how we grow.',
   },
 };
 
