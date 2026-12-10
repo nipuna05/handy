@@ -9,4 +9,4 @@ npm install
 npm run dev     # http://localhost:3001
 ```
 
-Status: Fix-my-PC guide is built. The others are placeholders.
+Status: Fix-my-PC guide and Home Wi-Fi doctor are built. The others are placeholders.
